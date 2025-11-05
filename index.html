@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For Vanshitha Ji — A Little Sorry / Miss You Card</title>
+  <style>
+    body{
+      display:flex;align-items:center;justify-content:center;height:100vh;margin:0;font-family:'Segoe UI',Arial,Helvetica,sans-serif;
+      background:linear-gradient(135deg,#ffe0f0,#fff8f8);
+      overflow:hidden;
+    }
+    .card{
+      position:relative;width:420px;padding:30px;border-radius:20px;background:rgba(255,255,255,0.9);
+      box-shadow:0 8px 25px rgba(0,0,0,0.2);text-align:center;
+      animation:fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .dogs{
+      position:absolute;bottom:0;left:0;width:100%;height:200px;overflow:hidden;z-index:-1;
+    }
+    .dog{
+      position:absolute;width:80px;height:80px;background:url('https://cdn-icons-png.flaticon.com/512/616/6164081.png');
+      background-size:cover;animation:walk 12s linear infinite;
+    }
+    @keyframes walk{
+      0%{transform:translateX(-100px) scaleX(1);}
+      50%{transform:translateX(calc(100vw - 100px)) scaleX(1);}
+      51%{transform:translateX(calc(100vw - 100px)) scaleX(-1);}
+      100%{transform:translateX(-100px) scaleX(-1);}
+    }
+    h1{color:#ff4f8b;margin-bottom:10px;}
+    p{color:#333;font-size:16px;}
+    .message{
+      background:rgba(255,240,245,0.8);padding:15px;border-radius:12px;margin-top:10px;font-size:15px;line-height:1.5;color:#4b2c3e;
+    }
+    iframe{border-radius:12px;margin-top:20px;}
+
+    /* animated name */
+    .name{
+      font-size:28px;font-weight:700;color:#ff2f8b;margin-bottom:15px;letter-spacing:2px;
+      animation:glow 2s ease-in-out infinite alternate, floatName 4s ease-in-out infinite;
+    }
+    @keyframes glow{
+      from{text-shadow:0 0 10px #ffb3cc,0 0 20px #ff4fa8;}
+      to{text-shadow:0 0 20px #ff3380,0 0 30px #ff66b2;}
+    }
+    @keyframes floatName{
+      0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}
+    }
+  </style>
+</head>
+<body>
+  <div class="dogs" id="dogs"></div>
+  <div class="card">
+    <div class="name">Vanshitha Ji 💖</div>
+    <h1>Hey — I Miss Our Talks 🌸</h1>
+    <div class="message">
+      <p>I know you’re busy, and I don’t want to bother you. I just wanted to send you a small reminder that you mean a lot to me. Your smile makes everything brighter, and I really miss it. 💖</p>
+      <p>Maybe this little card and song will bring a smile today. 🌷</p>
+      <p><strong>— Missing You 💌</strong></p>
+    </div>
+
+    <!-- Spotify song player (you can replace the link below) -->
+    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2QNU1aSZwHbdlVGK6IrX8V?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  </div>
+
+  <script>
+    // walking dogs
+    const container=document.getElementById('dogs');
+    for(let i=0;i<3;i++){
+      const d=document.createElement('div');
+      d.className='dog';
+      d.style.bottom=(10+Math.random()*80)+'px';
+      d.style.animationDelay=(i*4)+'s';
+      container.appendChild(d);
+    }
+  </script>
+</body>
+</html>
